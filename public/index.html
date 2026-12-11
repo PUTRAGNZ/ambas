@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estore — Produk digital premium</title>
+<meta name="description" content="Toko produk digital: plugin, resource pack, skript, dan aset. Auto-delivery, lisensi otomatis, update gratis.">
+<meta name="theme-color" content="#06070c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c8cff'/%3E%3Cpath d='M20 22h24M20 32h24M20 42h16' stroke='%2306070c' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/glass.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="amb" aria-hidden="true"><i></i><i></i></div>
+
+<div class="app">
+  <header class="top">
+    <div class="bar glass blur">
+      <a class="brand" id="brand" href="#/home" aria-label="Beranda"></a>
+      <div class="srch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg>
+        <label class="sr" for="q">Cari produk</label>
+        <input class="inp" id="q" type="search" placeholder="Cari produk…" autocomplete="off" enterkeyhint="search" role="combobox" aria-controls="sg" aria-expanded="false">
+        <kbd aria-hidden="true">/</kbd>
+        <div class="sg glass blur" id="sg" hidden role="listbox"></div>
+      </div>
+      <div class="acts">
+        <div class="net wait" id="net" role="status" aria-live="polite"><i></i><span>Menyambung</span></div>
+        <button class="ib" id="hcart" data-a="hcart" aria-label="Buka keranjang">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cnt" id="hcc" hidden></span>
+        </button>
+        <button class="ib" id="hprof" data-a="prof" aria-label="Masuk atau daftar"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="dock glass blur" id="dock" aria-label="Navigasi utama"></nav>
+    <main class="main"><div class="view" id="view" aria-live="polite"></div></main>
+  </div>
+</div>
+
+<div class="ov" id="modal" hidden><div class="scrim" data-a="mx"></div><div class="dlg glass blur" id="dlg" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div class="ov" id="drawer" hidden><div class="scrim" data-a="dx"></div><aside class="drw glass blur" id="drw" role="dialog" aria-modal="true" aria-label="Keranjang" tabindex="-1"></aside></div>
+<div id="toasts" aria-live="polite"></div>
+
+<noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#06070c;color:#eef0f8;font:16px system-ui;padding:24px;text-align:center">Aktifkan JavaScript untuk membuka toko ini.</div></noscript>
+
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="/js/motion.js"></script>
+<script defer src="/js/api.js"></script>
+<script defer src="/js/ui.js"></script>
+<script defer src="/js/app.js"></script>
+<script defer src="/js/auth.js"></script>
+<script defer src="/js/admin.js"></script>
+</body>
+</html>

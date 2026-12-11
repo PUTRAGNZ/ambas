@@ -1,0 +1,32 @@
+# Estore v3 — Netlify (frontend statis di public/) + proxy /api/* ke backend.
+# GANTI URL di bawah dengan backend Anda:
+#   Cloudflare Workers : https://estore.NAMA-AKUN.workers.dev
+#   Node (Render/Railway/VPS) : https://estore.onrender.com
+# Penting: isi SITE_URL di backend dengan domain Netlify Anda (untuk tautan Magic Link).
+
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://GANTI-DENGAN-BACKEND-ANDA/api/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"

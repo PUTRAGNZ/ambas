@@ -1,0 +1,52 @@
+name = "estore"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Variabel yang diisi lewat dashboard Cloudflare TIDAK dihapus saat `wrangler deploy`.
+keep_vars = true
+
+# Static assets (public/). Request /api/* SELALU dijalankan worker.js lebih dulu.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+not_found_handling = "single-page-application"
+
+[observability]
+enabled = true
+
+# Bersihkan pesanan PENDING kedaluwarsa & OTP lama tiap 5 menit
+[triggers]
+crons = ["*/5 * * * *"]
+
+# =============================================================================
+# KONFIGURASI — PILIH SATU CARA (jangan dua-duanya):
+#
+# A) DASHBOARD (disarankan, tidak pernah tertimpa deploy):
+#    Workers & Pages > estore > Settings > Variables and Secrets.
+#    Biarkan blok [vars] di bawah tetap dikomentari.
+#
+# B) FILE INI: hilangkan tanda # di bawah dan isi nilainya. Nilai di sini akan
+#    MENIMPA variabel dengan nama sama di dashboard pada tiap deploy.
+#    JANGAN biarkan nilai kosong ("") — itu menimpa dan mengosongkan dashboard.
+#
+# [vars]
+# SUPABASE_URL = "https://abcdxyz.supabase.co"
+# SUPABASE_ANON_KEY = "eyJ..."            # anon/public key (aman terlihat)
+# ADMIN_EMAILS = "anda@gmail.com"         # hanya auto-promote; admin sebenarnya = profiles.role
+# SITE_URL = "https://toko-anda.netlify.app"   # domain frontend (Netlify/custom). Dipakai tautan Magic Link. Pisahkan koma bila lebih dari satu.
+# MAIL_FROM = "Estore <noreply@domain-anda.com>"
+# TRIPAY_MODE = "sandbox"
+# TRIPAY_MERCHANT_CODE = ""
+#
+# RAHASIA — jangan pernah ditulis di file ini. Isi dengan:
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   npx wrangler secret put RESEND_API_KEY      (atau BREVO_API_KEY)
+#   npx wrangler secret put TRIPAY_API_KEY      (opsional, Tripay)
+#   npx wrangler secret put TRIPAY_PRIVATE_KEY  (opsional, Tripay)
+#
+# Catatan Resend: tanpa domain terverifikasi, email dikirim dari
+# onboarding@resend.dev (otomatis dipakai sebagai fallback) dan HANYA bisa
+# menjangkau email pemilik akun Resend. Verifikasi domain untuk mengirim ke pembeli.
+# =============================================================================

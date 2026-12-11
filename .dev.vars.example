@@ -1,0 +1,13 @@
+# Salin menjadi .dev.vars untuk `wrangler dev` (jangan di-commit)
+SUPABASE_URL=https://xxxx.supabase.co
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+ADMIN_EMAILS=anda@gmail.com
+SITE_URL=http://localhost:8787
+MAIL_FROM=Estore <noreply@domain-anda.com>
+RESEND_API_KEY=
+TRIPAY_MODE=sandbox
+TRIPAY_MERCHANT_CODE=
+TRIPAY_API_KEY=
+TRIPAY_PRIVATE_KEY=
+DEV_LOG_OTP=1
